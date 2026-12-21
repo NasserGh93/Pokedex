@@ -34,10 +34,11 @@ function setLoading(loading) {
 
 function renderPokemon(pokemon) {
   visiblePokemon = pokemon;
-  const list = document.querySelector('.list-wrapper');
+  const list = document.querySelector('.pokemon-list__grid');
   list.innerHTML = '';
   pokemon.forEach((entry) => {
     const item = document.createElement('li');
+    item.className = 'pokemon-list__item';
     item.innerHTML = cardTemplate(entry);
     list.append(item);
   });
@@ -75,7 +76,7 @@ async function loadBatch() {
 }
 
 document.querySelector('#load-more-button').addEventListener('click', loadMorePokemon);
-document.querySelector('.list-wrapper').addEventListener('click', (event) => {
+document.querySelector('.pokemon-list__grid').addEventListener('click', (event) => {
   const card = event.target.closest('[data-pokemon-id]');
   if (card && !isLoading) openPokemon(Number(card.dataset.pokemonId));
 });

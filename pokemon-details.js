@@ -32,7 +32,7 @@ function showPokemonDialog(pokemon, description) {
   pokemonDialog.style.setProperty('--type-color', typeColor(pokemon));
   pokemonDialog.setAttribute('aria-labelledby', 'dialog-title');
   if (!pokemonDialog.open) pokemonDialog.showModal();
-  document.body.classList.add('dialog-open');
+  document.body.classList.add('page--dialog-open');
 }
 
 function navigatePokemon(direction) {
@@ -59,4 +59,4 @@ document.querySelector('#prev-button').addEventListener('click', () => navigateP
 document.querySelector('#next-button').addEventListener('click', () => navigatePokemon(1));
 document.querySelector('#close-dialog-button').addEventListener('click', closePokemonDialog);
 pokemonDialog.addEventListener('click', closeOnBackdrop);
-pokemonDialog.addEventListener('close', () => document.body.classList.remove('dialog-open'));
+pokemonDialog.addEventListener('close', () => document.body.classList.remove('page--dialog-open'));
