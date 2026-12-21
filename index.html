@@ -1,76 +1,65 @@
-<!-- @format -->
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Explore Pokémon, their types, abilities and base stats." />
+    <title>Pokédex</title>
+    <link rel="icon" href="./assets/pokeball.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./templates.js" defer></script>
     <script src="./pokemon.js" defer></script>
     <script src="./search.js" defer></script>
+    <script src="./pokemon-details.js" defer></script>
   </head>
   <body>
-    <main class="main">
-      <header class="header home">
-        <div class="container">
-          <div class="logo-wrapper">
-            <img src="./assets/pokeball.svg" alt="pokeball" />
-            <h1>Pokedex</h1>
-          </div>
-          <div class="search-wrapper">
-            <div class="search-wrap">
-              <img
-                src="./assets/search.svg"
-                alt="search icon"
-                class="search-icon" />
-              <input
-                type="text"
-                class="search-input body3-fonts"
-                placeholder="Search"
-                id="search-input" />
-              <img
-                src="./assets/cross.svg"
-                alt="cross icon"
-                class="search-close-icon"
-                id="search-close-icon" />
-            </div>
-            <div class="sort-wrapper">
-              <div class="sort-wrap">
-                <img
-                  src="./assets/sorting.svg"
-                  alt="sorting"
-                  class="sort-icon"
-                  id="sort-icon" />
-              </div>
-              <div class="filter-wrapper">
-                <p class="body2-fonts">Sort by:</p>
-                <div class="filter-wrap">
-                  <div>
-                    <input
-                      type="radio"
-                      id="number"
-                      name="filters"
-                      value="number"
-                      checked />
-                    <label for="number" class="body3-fonts">Number</label>
-                  </div>
-                  <div>
-                    <input type="radio" id="name" name="filters" value="name" />
-                    <label for="name" class="body3-fonts">Name</label>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <main class="main" data-id="content">
+      <header class="header">
+        <div class="logo-wrapper">
+          <img src="./assets/pokeball.svg" alt="" width="40" height="40" />
+          <h1>Pokédex</h1>
         </div>
+        <p>Discover your favorite Pokémon</p>
+        <form id="search-form" class="search-wrapper" role="search">
+          <label class="visually-hidden" for="search-input">Pokémon name or number</label>
+          <input
+            id="search-input"
+            data-id="search-input"
+            type="search"
+            placeholder="Search by name or number"
+            aria-describedby="search-help"
+            autocomplete="off"
+          />
+          <button data-id="search-button" id="search-button" aria-label="Search Pokémon" disabled>
+            Search
+          </button>
+          <button id="reset-button" type="button" aria-label="Clear search">Reset</button>
+        </form>
+        <p id="search-help">Enter at least 3 characters to search.</p>
       </header>
-      <section class="pokemon-list">
-        <div class="container">
-          <div class="list-wrapper"></div>
-        </div>
-        <div id="not-found-message">Pokemon not found</div>
+      <section class="pokemon-list" aria-label="Pokémon collection" aria-busy="false">
+        <p id="result-status" role="status" aria-live="polite"></p>
+        <ul class="list-wrapper"></ul>
+        <div id="message-wrapper" aria-live="polite"></div>
+        <div id="load-error" role="alert"></div>
+        <button id="load-more-button" data-id="load-more-button" aria-label="Load 24 more Pokémon">
+          Load more
+        </button>
       </section>
+      <div id="loading-screen" class="loading-screen" role="status" hidden>
+        <span class="spinner"></span><span>Loading Pokémon…</span>
+      </div>
+      <dialog data-id="dialog" id="pokemon-dialog" aria-label="Pokémon details">
+        <div data-id="overlay-pokemon-name" id="dialog-content"></div>
+        <button id="close-dialog-button" data-id="close-dialog-button" aria-label="Close Pokémon details">
+          ×
+        </button>
+        <div id="dialog-error" role="alert"></div>
+        <nav class="dialog-navigation" aria-label="Browse Pokémon">
+          <button id="prev-button" data-id="prev-button" aria-label="Previous Pokémon">← Previous</button>
+          <button id="next-button" data-id="next-button" aria-label="Next Pokémon">Next →</button>
+        </nav>
+      </dialog>
     </main>
   </body>
 </html>

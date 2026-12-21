@@ -1,112 +1,82 @@
-const MAX_POKEMON = 151;
-const listWrapper = document.querySelector(".list-wrapper");
-const searchInput = document.querySelector("#search-input");
-const numberFilter = document.querySelector("#number");
-const nameFilter = document.querySelector("#name");
-const notFoundMessage = document.querySelector("#not-found-message");
+const apiBase = 'https://pokeapi.co/api/v2/';
+const batchSize = 24;
+const maxPokemon = 151;
+const responseCache = new Map();
+const loadedPokemon = [];
+let nextPokemonId = 1;
+let isLoading = false;
+let visiblePokemon = [];
 
-let allPokemons = [];
-
-fetch(`https://pokeapi.co/api/v2/pokemon?limit=${MAX_POKEMON}`)
-  .then((response) => {
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+async function fetchCached(path) {
+  if (responseCache.has(path)) return responseCache.get(path);
+  const request = fetch(apiBase + path).then((response) => {
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`);
     return response.json();
-  })
-  .then((data) => {
-    allPokemons = data.results;
-    handleSearch();
-  })
-  .catch((error) => {
-    console.error("Failed to load Pokemon list:", error);
-    notFoundMessage.textContent = "Pokemon could not be loaded. Please reload the page.";
-    notFoundMessage.style.display = "block";
   });
-
-async function fetchPokemonDataBeforeRedirect(id) {
+  responseCache.set(path, request);
   try {
-    await Promise.all([
-      fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      }),
-      fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`).then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      }),
-    ]);
-    return true;
+    return await request;
   } catch (error) {
-    console.error("Failed to fetch Pokemon data before redirect:", error);
-    return false;
+    responseCache.delete(path);
+    throw error;
   }
 }
 
-function displayPokemons(pokemon) {
-  listWrapper.innerHTML = "";
+function setLoading(loading) {
+  isLoading = loading;
+  document.querySelector('#loading-screen').hidden = !loading;
+  document.querySelector('.pokemon-list').setAttribute('aria-busy', String(loading));
+  document.querySelector('#load-more-button').disabled = loading;
+  document.querySelector('#reset-button').disabled = loading;
+  updateSearchButton();
+  updateNavigation();
+}
 
-  pokemon.forEach((pokemon) => {
-    const pokemonID = pokemon.url.split("/")[6];
-    const listItem = document.createElement("div");
-    listItem.className = "list-item";
-    listItem.innerHTML = `
-        <div class="number-wrap">
-            <p class="caption-fonts">#${pokemonID}</p>
-        </div>
-        <div class="img-wrap">
-            <img src="https://raw.githubusercontent.com/pokeapi/sprites/master/sprites/pokemon/other/dream-world/${pokemonID}.svg" alt="${pokemon.name}" />
-        </div>
-        <div class="name-wrap">
-            <p class="body3-fonts">#${pokemon.name}</p>
-        </div>
-    `;
-
-    listItem.addEventListener("click", async () => {
-      const success = await fetchPokemonDataBeforeRedirect(pokemonID);
-      if (success) {
-        window.location.href = `./detail.html?id=${pokemonID}`;
-      }
-    });
-
-    listWrapper.appendChild(listItem);
+function renderPokemon(pokemon) {
+  visiblePokemon = pokemon;
+  const list = document.querySelector('.list-wrapper');
+  list.innerHTML = '';
+  pokemon.forEach((entry) => {
+    const item = document.createElement('li');
+    item.innerHTML = cardTemplate(entry);
+    list.append(item);
   });
+  document.querySelector('#result-status').textContent = `${pokemon.length} Pokémon shown`;
+  document.querySelector('#message-wrapper').innerHTML = pokemon.length ? '' : notFoundTemplate();
 }
 
-searchInput.addEventListener("input", handleSearch);
-numberFilter.addEventListener("change", handleSearch);
-nameFilter.addEventListener("change", handleSearch);
-
-function handleSearch() {
-  const searchTerm = searchInput.value.trim().toLowerCase();
-  let filteredPokemons;
-
-  if (numberFilter.checked) {
-    filteredPokemons = allPokemons.filter((pokemon) => {
-      const pokemonID = pokemon.url.split("/")[6];
-      return pokemonID.startsWith(searchTerm);
-    });
-  } else if (nameFilter.checked) {
-    filteredPokemons = allPokemons.filter((pokemon) =>
-      pokemon.name.toLowerCase().startsWith(searchTerm)
-    );
-  } else {
-    filteredPokemons = allPokemons;
-  }
-
-  displayPokemons(filteredPokemons);
-
-  notFoundMessage.textContent = "Pokemon not found";
-  if (filteredPokemons.length === 0) {
-    notFoundMessage.style.display = "block";
-  } else {
-    notFoundMessage.style.display = "none";
+async function withLoading(action) {
+  if (isLoading) return;
+  setLoading(true);
+  const errorBox = document.querySelector('#load-error');
+  errorBox.textContent = '';
+  try {
+    await action();
+  } catch {
+    const target = pokemonDialog.open ? document.querySelector('#dialog-error') : errorBox;
+    target.textContent = 'Pokémon could not be loaded. Please try again.';
+  } finally {
+    setLoading(false);
   }
 }
 
-const closeButton = document.querySelector(".search-close-icon");
-closeButton.addEventListener("click", clearSearch);
-
-function clearSearch() {
-  searchInput.value = "";
-  displayPokemons(allPokemons);
-  notFoundMessage.style.display = "none";
+function loadMorePokemon() {
+  if (nextPokemonId <= maxPokemon) return withLoading(loadBatch);
 }
+
+async function loadBatch() {
+  const count = Math.min(batchSize, maxPokemon - nextPokemonId + 1);
+  const ids = Array.from({ length: count }, (_, index) => nextPokemonId + index);
+  const batch = await Promise.all(ids.map((id) => fetchCached(`pokemon/${id}`)));
+  loadedPokemon.push(...batch);
+  nextPokemonId += count;
+  renderPokemon(loadedPokemon);
+  document.querySelector('#load-more-button').hidden = nextPokemonId > maxPokemon;
+}
+
+document.querySelector('#load-more-button').addEventListener('click', loadMorePokemon);
+document.querySelector('.list-wrapper').addEventListener('click', (event) => {
+  const card = event.target.closest('[data-pokemon-id]');
+  if (card && !isLoading) openPokemon(Number(card.dataset.pokemonId));
+});
+document.addEventListener('DOMContentLoaded', loadMorePokemon);

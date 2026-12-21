@@ -1,39 +1,41 @@
-/** @format */
+const searchInput = document.querySelector('#search-input');
+let searchIndex = null;
 
-const inputElement = document.querySelector("#search-input");
-const search_icon = document.querySelector("#search-close-icon");
-const sort_wrapper = document.querySelector(".sort-wrapper");
+function updateSearchButton() {
+  document.querySelector('#search-button').disabled = isLoading || searchInput.value.trim().length < 3;
+}
 
-inputElement.addEventListener("input", () => {
-  handleInputChange(inputElement);
+function searchPokemon(event) {
+  event.preventDefault();
+  const term = searchInput.value.trim().toLowerCase();
+  if (term.length >= 3) return withLoading(() => loadMatches(term));
+}
+
+async function loadMatches(term) {
+  searchIndex ??= await fetchCached(`pokemon?limit=${maxPokemon}`);
+  const matches = searchIndex.results.filter(
+    (entry, index) => entry.name.includes(term) || String(index + 1).padStart(3, '0') === term,
+  );
+  const requests = matches.map((entry) =>
+    fetchCached(`pokemon/${entry.url.split('/').filter(Boolean).pop()}`),
+  );
+  renderPokemon(await Promise.all(requests));
+  document.querySelector('#load-more-button').hidden = true;
+}
+
+function resetSearch() {
+  if (isLoading) return;
+  document.querySelector('#load-error').textContent = '';
+  searchInput.value = '';
+  renderPokemon(loadedPokemon);
+  document.querySelector('#load-more-button').hidden = nextPokemonId > maxPokemon;
+  updateSearchButton();
+  searchInput.focus();
+}
+
+searchInput.addEventListener('input', updateSearchButton);
+searchInput.addEventListener('search', () => {
+  if (!searchInput.value) resetSearch();
 });
-search_icon.addEventListener("click", handleSearchCloseOnClick);
-sort_wrapper.addEventListener("click", handleSortIconOnClick);
-
-function handleInputChange(inputElement) {
-  const inputValue = inputElement.value;
-
-  if (inputValue !== "") {
-    document
-      .querySelector("#search-close-icon")
-      .classList.add("search-close-icon-visible");
-  } else {
-    document
-      .querySelector("#search-close-icon")
-      .classList.remove("search-close-icon-visible");
-  }
-}
-
-function handleSearchCloseOnClick() {
-  document.querySelector("#search-input").value = "";
-  document
-    .querySelector("#search-close-icon")
-    .classList.remove("search-close-icon-visible");
-}
-
-function handleSortIconOnClick() {
-  document
-    .querySelector(".filter-wrapper")
-    .classList.toggle("filter-wrapper-open");
-  document.querySelector("body").classList.toggle("filter-wrapper-overlay");
-}
+document.querySelector('#search-form').addEventListener('submit', searchPokemon);
+document.querySelector('#reset-button').addEventListener('click', resetSearch);
