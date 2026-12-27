@@ -48,7 +48,7 @@ input:focus-visible {
   margin: 0;
 }
 .site-header__text {
-  font-size: 14px;
+  font-size: 16px;
 }
 .search {
   display: flex;
@@ -80,7 +80,7 @@ button {
 }
 .pokemon-list__status {
   color: #666;
-  font-size: 14px;
+  font-size: 16px;
   text-align: left;
 }
 .pokemon-list__grid {
@@ -256,12 +256,12 @@ button {
   display: inline-block;
   margin-top: 8px;
   color: #666;
-  font-size: 14px;
+  font-size: 16px;
 }
 .pokemon-dialog__description {
   margin: 12px 0 0;
   line-height: 1.45;
-  font-size: 14px;
+  font-size: 16px;
 }
 .pokemon-dialog__stat {
   display: grid;
@@ -368,7 +368,7 @@ button {
   }
   .type-list__badge {
     padding: 4px 7px;
-    font-size: 11px;
+    font-size: 16px;
   }
   .search__input {
     flex-basis: 100%;
