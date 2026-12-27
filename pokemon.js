@@ -90,13 +90,22 @@ async function loadBatch() {
     nextPokemonId > maxPokemon;
 }
 
-document
-  .querySelector("#load-more-button")
-  .addEventListener("click", loadMorePokemon);
-document
-  .querySelector(".pokemon-list__grid")
-  .addEventListener("click", (event) => {
-    const card = event.target.closest("[data-pokemon-id]");
-    if (card && !isLoading) openPokemon(Number(card.dataset.pokemonId));
-  });
-document.addEventListener("DOMContentLoaded", loadMorePokemon);
+function handlePokemonClick(event) {
+  const card = event.target.closest("[data-pokemon-id]");
+
+  if (card && !isLoading) {
+    openPokemon(Number(card.dataset.pokemonId));
+  }
+}
+
+function initPokemonEvents() {
+  document
+    .querySelector("#load-more-button")
+    .addEventListener("click", loadMorePokemon);
+  document
+    .querySelector(".pokemon-list__grid")
+    .addEventListener("click", handlePokemonClick);
+  document.addEventListener("DOMContentLoaded", loadMorePokemon);
+}
+
+initPokemonEvents();
