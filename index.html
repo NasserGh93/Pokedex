@@ -1,9 +1,13 @@
+<!-- @format -->
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore Pokémon, their types, abilities and base stats." />
+    <meta
+      name="description"
+      content="Explore Pokémon, their types, abilities and base stats." />
     <title>Pokédex</title>
     <link rel="icon" href="./assets/pokeball.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./style.css" />
@@ -21,7 +25,9 @@
         </div>
         <p class="site-header__text">Discover your favorite Pokémon</p>
         <form id="search-form" class="search" role="search">
-          <label class="visually-hidden" for="search-input">Pokémon name or number</label>
+          <label class="visually-hidden" for="search-input"
+            >Pokémon name or number</label
+          >
           <input
             class="search__input"
             id="search-input"
@@ -29,25 +35,36 @@
             type="search"
             placeholder="Search by name or number"
             aria-describedby="search-help"
-            autocomplete="off"
-          />
+            autocomplete="off" />
           <button
             data-id="search-button"
             class="search__button"
             id="search-button"
             aria-label="Search Pokémon"
-            disabled
-          >
+            disabled>
             Search
           </button>
-          <button class="search__button" id="reset-button" type="button" aria-label="Clear search">
+          <button
+            class="search__button"
+            id="reset-button"
+            type="button"
+            aria-label="Clear search">
             Reset
           </button>
         </form>
-        <p class="site-header__text" id="search-help">Enter at least 3 characters to search.</p>
+        <p class="site-header__text" id="search-help">
+          Enter at least 3 characters to search.
+        </p>
       </header>
-      <section class="pokemon-list" aria-label="Pokémon collection" aria-busy="false">
-        <p class="pokemon-list__status" id="result-status" role="status" aria-live="polite"></p>
+      <section
+        class="pokemon-list"
+        aria-label="Pokémon collection"
+        aria-busy="false">
+        <p
+          class="pokemon-list__status"
+          id="result-status"
+          role="status"
+          aria-live="polite"></p>
         <ul class="pokemon-list__grid"></ul>
         <div id="message-wrapper" aria-live="polite"></div>
         <div id="load-error" role="alert"></div>
@@ -55,22 +72,28 @@
           class="pokemon-list__more"
           id="load-more-button"
           data-id="load-more-button"
-          aria-label="Load 24 more Pokémon"
-        >
+          aria-label="Load 24 more Pokémon">
           Load more
         </button>
       </section>
       <div id="loading-screen" class="loading-screen" role="status" hidden>
-        <span class="loading-screen__spinner"></span><span>Loading Pokémon…</span>
+        <span class="loading-screen__spinner"></span
+        ><span>Loading Pokémon…</span>
       </div>
-      <dialog class="pokemon-dialog" data-id="dialog" id="pokemon-dialog" aria-label="Pokémon details">
-        <div data-id="overlay-pokemon-name" class="pokemon-dialog__content" id="dialog-content"></div>
+      <dialog
+        class="pokemon-dialog"
+        data-id="dialog"
+        id="pokemon-dialog"
+        aria-label="Pokémon details">
+        <div
+          data-id="overlay-pokemon-name"
+          class="pokemon-dialog__content"
+          id="dialog-content"></div>
         <button
           class="pokemon-dialog__close"
           id="close-dialog-button"
           data-id="close-dialog-button"
-          aria-label="Close Pokémon details"
-        >
+          aria-label="Close Pokémon details">
           ×
         </button>
         <div id="dialog-error" role="alert"></div>
@@ -79,17 +102,15 @@
             class="pokemon-dialog__button"
             id="prev-button"
             data-id="prev-button"
-            aria-label="Previous Pokémon"
-          >
-            ← Previous
+            aria-label="Previous Pokémon">
+            ←
           </button>
           <button
             class="pokemon-dialog__button"
             id="next-button"
             data-id="next-button"
-            aria-label="Next Pokémon"
-          >
-            Next →
+            aria-label="Next Pokémon">
+            →
           </button>
         </nav>
       </dialog>
