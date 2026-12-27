@@ -30,7 +30,7 @@ function statsTemplate(stats) {
   return stats
     .map(
       ({ stat, base_stat: value }) => `<div class="pokemon-dialog__stat">
-    <span>${escapeHtml(stat.name.replace("special-", "Sp. "))}</span><span>${value}</span>
+    <span>${escapeHtml(formatStatName(stat.name))}</span><span>${value}</span>
     <progress class="pokemon-dialog__bar" max="255" value="${value}" aria-label="${escapeHtml(stat.name)}: ${value}"></progress></div>`,
     )
     .join("");
