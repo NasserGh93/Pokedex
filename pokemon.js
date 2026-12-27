@@ -105,7 +105,13 @@ function initPokemonEvents() {
   document
     .querySelector(".pokemon-list__grid")
     .addEventListener("click", handlePokemonClick);
-  document.addEventListener("DOMContentLoaded", loadMorePokemon);
 }
 
-initPokemonEvents();
+function init() {
+  initPokemonEvents();
+  initSearchEvents();
+  initDialogEvents();
+  loadMorePokemon();
+}
+
+document.addEventListener("DOMContentLoaded", init);

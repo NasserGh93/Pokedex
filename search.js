@@ -52,5 +52,3 @@ function initSearchEvents() {
     .querySelector("#reset-button")
     .addEventListener("click", resetSearch);
 }
-
-initSearchEvents();

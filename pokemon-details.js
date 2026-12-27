@@ -85,4 +85,3 @@ function initDialogEvents() {
   pokemonDialog.addEventListener("click", closeOnBackdrop);
   pokemonDialog.addEventListener("close", handleDialogClose);
 }
-initDialogEvents();
