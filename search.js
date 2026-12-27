@@ -4,8 +4,15 @@ const searchInput = document.querySelector("#search-input");
 let searchIndex = null;
 
 function updateSearchButton() {
+  const length = searchInput.value.trim().length;
   document.querySelector("#search-button").disabled =
-    isLoading || searchInput.value.trim().length < 3;
+    isLoading || length < 3;
+  const help = document.querySelector("#search-help");
+  help.classList.toggle("site-header__text--warning", length > 0 && length < 3);
+  help.textContent =
+    length > 0 && length < 3
+      ? "Keep typing: enter at least 3 characters to search."
+      : "Enter at least 3 characters to search.";
 }
 
 function searchPokemon(event) {

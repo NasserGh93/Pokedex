@@ -7,55 +7,73 @@
   color: var(--grayscale-dark);
   background: var(--identity-primary);
 }
+
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
 }
+
 button,
 input {
   font: inherit;
 }
+
 button {
   cursor: pointer;
 }
+
 button:disabled {
   cursor: default;
   opacity: 0.5;
 }
+
 button:focus-visible,
 input:focus-visible {
   outline: 3px solid #f0bc20;
   outline-offset: 4px;
 }
+
 .page__content {
   max-width: 1440px;
   margin: auto;
   padding: 24px;
 }
+
 .site-header {
   color: white;
   padding: 8px 8px 24px;
 }
+
 .site-header__brand {
   display: flex;
   gap: 16px;
   align-items: center;
 }
+
 .site-header__title {
   font-size: 32px;
   margin: 0;
 }
+
 .site-header__text {
   font-size: 16px;
 }
+
+.site-header__text--warning {
+  color: #fff3a3;
+  font-weight: bold;
+}
+
 .search {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   max-width: 720px;
 }
+
 .search__input {
   flex: 1 1 200px;
   width: 100%;
@@ -64,6 +82,7 @@ input:focus-visible {
   border-radius: 24px;
   padding: 12px 18px;
 }
+
 button {
   border: 0;
   border-radius: 20px;
@@ -71,6 +90,7 @@ button {
   background: #fff;
   color: #183622;
 }
+
 .pokemon-list {
   background: #fff;
   border-radius: 16px;
@@ -78,11 +98,13 @@ button {
   min-height: 60vh;
   text-align: center;
 }
+
 .pokemon-list__status {
   color: #666;
   font-size: 16px;
   text-align: left;
 }
+
 .pokemon-list__grid {
   list-style: none;
   padding: 0;
@@ -91,9 +113,11 @@ button {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 16px;
 }
+
 .pokemon-list__item {
   min-width: 0;
 }
+
 .pokemon-card {
   width: 100%;
   height: 100%;
@@ -110,20 +134,24 @@ button {
     transform 0.18s,
     box-shadow 0.18s;
 }
+
 .pokemon-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 6px 16px #0003;
 }
+
 .pokemon-card__image {
   object-fit: contain;
   max-width: 100%;
 }
+
 .pokemon-card__number,
 .pokemon-dialog__number {
   align-self: flex-end;
   color: #484848;
   font-size: 16px;
 }
+
 .pokemon-card__name,
 .pokemon-dialog__title {
   text-transform: capitalize;
@@ -131,12 +159,14 @@ button {
   font-size: 20px;
   overflow-wrap: anywhere;
 }
+
 .type-list {
   display: flex;
   justify-content: center;
   gap: 6px;
   flex-wrap: wrap;
 }
+
 .type-list__badge {
   color: #fff;
   padding: 5px 10px;
@@ -145,14 +175,17 @@ button {
   text-transform: capitalize;
   text-shadow: 0 1px 2px #0008;
 }
+
 .pokemon-list__more {
   color: white;
   background: var(--identity-primary);
   margin: 16px 0;
 }
+
 [hidden] {
   display: none !important;
 }
+
 .loading-screen {
   position: fixed;
   inset: 0;
@@ -165,6 +198,7 @@ button {
   gap: 18px;
   pointer-events: all;
 }
+
 .loading-screen__spinner {
   width: 42px;
   height: 42px;
@@ -173,14 +207,17 @@ button {
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
+
 .page--dialog-open {
   overflow: hidden;
 }
+
 .pokemon-dialog {
   width: min(880px, calc(100% - 24px));
   max-width: 100%;
@@ -192,34 +229,42 @@ button {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
 .pokemon-dialog::backdrop {
   background: #0009;
 }
+
 .pokemon-dialog__content {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 20px 28px;
   text-align: center;
 }
+
 .pokemon-dialog__heading {
   margin: 0 0 12px;
 }
+
 .pokemon-dialog__profile {
   grid-row: span 2;
   align-self: center;
 }
+
 .pokemon-dialog__number {
   margin: 0;
 }
+
 .pokemon-dialog__title {
   margin: 8px 0;
   font-size: 28px;
 }
+
 .pokemon-dialog__image {
   object-fit: contain;
   max-width: 100%;
   height: min(200px, 30dvh);
 }
+
 .pokemon-dialog__close {
   position: absolute;
   right: 10px;
@@ -227,42 +272,57 @@ button {
   font-size: 28px;
   padding: 4px 12px;
 }
+
 .pokemon-dialog__navigation {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   margin-top: 16px;
 }
+
 .pokemon-dialog__button {
-  background: #edf3ed;
+  background: #116b32;
+  color: #fff;
   padding: 12px;
 }
+
+.pokemon-dialog__button:disabled {
+  background: #dce5dd;
+  color: #435448;
+  opacity: 1;
+}
+
 .pokemon-dialog__facts {
   display: flex;
   justify-content: space-around;
   gap: 8px;
   font-size: 16px;
 }
+
 .pokemon-dialog__fact {
   flex: 1;
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
 .pokemon-dialog__fact--abilities {
   flex: 1.6;
 }
+
 .pokemon-dialog__label {
   display: inline-block;
   margin-top: 8px;
   color: #666;
   font-size: 16px;
 }
+
 .pokemon-dialog__description {
   margin: 12px 0 0;
   line-height: 1.45;
   font-size: 16px;
 }
+
 .pokemon-dialog__stat {
   display: grid;
   grid-template-columns: 100px 30px minmax(0, 1fr);
@@ -272,11 +332,13 @@ button {
   font-size: 16px;
   margin: 9px 0 0;
 }
+
 .pokemon-dialog__bar {
   width: 100%;
   height: 10px;
   accent-color: var(--type-color);
 }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -287,100 +349,126 @@ button {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
 @media (max-width: 699px) {
   .pokemon-dialog {
     padding: 18px 16px 14px;
   }
+
   .pokemon-dialog__content {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
+
   .pokemon-dialog__profile {
     display: grid;
     grid-template-columns: 35% minmax(0, 1fr);
     align-items: center;
     padding-right: 28px;
   }
+
   .pokemon-dialog__image {
     grid-area: 1 / 1 / 4 / 2;
     height: clamp(80px, 15dvh, 128px);
   }
+
   .pokemon-dialog__title {
     font-size: clamp(18px, 5vw, 24px);
     margin: 4px 0;
   }
+
   .pokemon-dialog__heading {
     font-size: 16px;
     margin-bottom: 8px;
   }
+
   .pokemon-dialog__description {
     margin-top: 8px;
   }
+
   .pokemon-dialog__stat {
     margin-top: 6px;
   }
+
   .pokemon-dialog__navigation {
     margin-top: 12px;
   }
 }
+
 @media (max-height: 540px) {
   .pokemon-dialog {
     padding-block: 12px;
   }
+
   .pokemon-dialog__content {
     row-gap: 6px;
   }
+
   .pokemon-dialog__heading {
     font-size: 16px;
   }
+
   .pokemon-dialog__label {
     margin-top: 4px;
   }
+
   .pokemon-dialog__heading,
   .pokemon-dialog__description,
   .pokemon-dialog__navigation {
     margin-block: 6px 0;
   }
+
   .pokemon-dialog__stat {
     margin-top: 4px;
   }
 }
+
 @media (max-width: 480px) {
   .page__content {
     padding: 12px;
   }
+
   .pokemon-list {
     padding: 12px;
   }
+
   .pokemon-list__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+
   .pokemon-card {
     padding: 10px 6px;
   }
+
   .pokemon-card__image {
     width: 96px;
     height: 96px;
   }
+
   .pokemon-card__name {
     font-size: 16px;
   }
+
   .type-list__badge {
     padding: 4px 7px;
     font-size: 16px;
   }
+
   .search__input {
     flex-basis: 100%;
   }
+
   .search__button {
     flex: 1;
   }
+
   .pokemon-dialog__stat {
     grid-template-columns: 88px 24px minmax(0, 1fr);
     gap: 6px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

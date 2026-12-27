@@ -13,3 +13,7 @@ function escapeHtml(value) {
       })[character],
   );
 }
+
+function formatStatName(name) {
+  return name.replace("special-", "Sp. ");
+}
