@@ -68,16 +68,21 @@ function closeOnBackdrop(event) {
   if (event.target === pokemonDialog && outside) closePokemonDialog();
 }
 
-document
-  .querySelector("#prev-button")
-  .addEventListener("click", () => navigatePokemon(-1));
-document
-  .querySelector("#next-button")
-  .addEventListener("click", () => navigatePokemon(1));
-document
-  .querySelector("#close-dialog-button")
-  .addEventListener("click", closePokemonDialog);
-pokemonDialog.addEventListener("click", closeOnBackdrop);
-pokemonDialog.addEventListener("close", () =>
-  document.body.classList.remove("page--dialog-open"),
-);
+function handleDialogClose() {
+  document.body.classList.remove("page--dialog-open");
+}
+
+function initDialogEvents() {
+  document
+    .querySelector("#prev-button")
+    .addEventListener("click", () => navigatePokemon(-1));
+  document
+    .querySelector("#next-button")
+    .addEventListener("click", () => navigatePokemon(1));
+  document
+    .querySelector("#close-dialog-button")
+    .addEventListener("click", closePokemonDialog);
+  pokemonDialog.addEventListener("click", closeOnBackdrop);
+  pokemonDialog.addEventListener("close", handleDialogClose);
+}
+initDialogEvents();
