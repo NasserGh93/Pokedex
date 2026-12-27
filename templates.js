@@ -4,7 +4,7 @@ function typeTemplate(types) {
   return types
     .map(
       ({ type }) => `
-    <span class="type-list__badge" style="background:${typeColors[type.name] || "#666"}">
+    <span class="type-list__badge" style="background:${typeColorByName(type.name)}">
       ${escapeHtml(type.name)}
     </span>`,
     )
@@ -19,7 +19,7 @@ function cardTemplate(pokemon) {
   return `<button class="pokemon-card" data-id="card" data-pokemon-id="${pokemon.id}"
     style="--type-color:${typeColor(pokemon)}"
     aria-label="View ${escapeHtml(pokemon.name)} details">
-    <span class="pokemon-card__number">#${String(pokemon.id).padStart(3, "0")}</span>
+    <span class="pokemon-card__number">#${formatPokemonId(pokemon.id)}</span>
     <img class="pokemon-card__image" data-id="card-image" src="${pokemonImage(pokemon)}"
       alt="${escapeHtml(pokemon.name)}" loading="lazy" width="120" height="120">
     <span class="pokemon-card__name">${escapeHtml(pokemon.name)}</span>
@@ -30,7 +30,7 @@ function statsTemplate(stats) {
   return stats
     .map(
       ({ stat, base_stat: value }) => `<div class="pokemon-dialog__stat">
-    <span>${escapeHtml(formatStatName(stat.name))}</span><span>${value}</span>
+    <span>${escapeHtml(stat.name.replace("special-", "Sp. "))}</span><span>${value}</span>
     <progress class="pokemon-dialog__bar" max="255" value="${value}" aria-label="${escapeHtml(stat.name)}: ${value}"></progress></div>`,
     )
     .join("");
@@ -38,7 +38,7 @@ function statsTemplate(stats) {
 
 function profileTemplate(pokemon) {
   return `<div class="pokemon-dialog__profile">
-    <p class="pokemon-dialog__number">#${String(pokemon.id).padStart(3, "0")}</p>
+    <p class="pokemon-dialog__number">#${formatPokemonId(pokemon.id)}</p>
     <h2 class="pokemon-dialog__title" id="dialog-title">${escapeHtml(pokemon.name)}</h2>
     <img class="pokemon-dialog__image" data-id="dialog-image" src="${pokemonImage(pokemon)}"
       alt="${escapeHtml(pokemon.name)}" width="200" height="200">
@@ -50,8 +50,8 @@ function aboutTemplate(pokemon) {
   return `<div class="pokemon-dialog__about">
     <h3 class="pokemon-dialog__heading">About</h3>
     <div class="pokemon-dialog__facts">
-      <p class="pokemon-dialog__fact">${pokemon.weight / 10} kg<br><small class="pokemon-dialog__label">Weight</small></p>
-      <p class="pokemon-dialog__fact">${pokemon.height / 10} m<br><small class="pokemon-dialog__label">Height</small></p>
+      <p class="pokemon-dialog__fact">${formatWeight(pokemon)}<br><small class="pokemon-dialog__label">Weight</small></p>
+      <p class="pokemon-dialog__fact">${formatHeight(pokemon)}<br><small class="pokemon-dialog__label">Height</small></p>
 
     </div>
 

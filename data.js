@@ -22,7 +22,7 @@ const typeColors = {
 };
 
 function typeColor(pokemon) {
-  return typeColors[pokemon.types[0].type.name] || "#666";
+  return typeColorByName(pokemon.types[0].type.name);
 }
 
 function pokemonImage(pokemon) {
@@ -30,4 +30,16 @@ function pokemonImage(pokemon) {
     pokemon.sprites.other["official-artwork"].front_default ||
     pokemon.sprites.front_default
   );
+}
+
+function formatWeight(pokemon) {
+  return `${pokemon.weight / 10} kg`;
+}
+
+function formatHeight(pokemon) {
+  return `${pokemon.height / 10} m`;
+}
+
+function typeColorByName(name) {
+  return typeColors[name] || "#666";
 }

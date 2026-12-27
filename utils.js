@@ -17,3 +17,7 @@ function escapeHtml(value) {
 function formatStatName(name) {
   return name.replace("special-", "Sp. ");
 }
+
+function formatPokemonId(id) {
+  return String(id).padStart(3, "0");
+}
