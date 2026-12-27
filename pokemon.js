@@ -24,10 +24,9 @@ async function fetchCached(path) {
   }
 }
 
-function setLoading(loading) {
+function setLoading(loading, showScreen = true) {
   isLoading = loading;
-  document.querySelector("#loading-screen").hidden =
-    !loading || pokemonDialog.open;
+  document.querySelector("#loading-screen").hidden = !loading || !showScreen;
   document
     .querySelector(".pokemon-list")
     .setAttribute("aria-busy", String(loading));
@@ -54,9 +53,9 @@ function renderPokemon(pokemon) {
     : notFoundTemplate();
 }
 
-async function withLoading(action) {
+async function withLoading(action, showScreen = true) {
   if (isLoading) return;
-  setLoading(true);
+  setLoading(true, showScreen);
   const errorBox = document.querySelector("#load-error");
   errorBox.textContent = "";
   try {
