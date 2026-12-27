@@ -12,34 +12,18 @@ function updateNavigation() {
     isLoading || index < 0 || index >= visiblePokemon.length - 1;
 }
 
-async function pokemonDescription(pokemon) {
-  const speciesId = pokemon.species.url.split("/").filter(Boolean).pop();
-  const species = await fetchCached(`pokemon-species/${speciesId}`);
-  const entry = species.flavor_text_entries.find(
-    (text) => text.language.name === "en",
-  );
-  return entry
-    ? entry.flavor_text.replace(/[\n\f]/g, " ")
-    : "No description available.";
-}
-
 function openPokemon(id) {
-  return withLoading(async () => {
-    const navigating = pokemonDialog.open;
+  return withLoading(() => {
     document.querySelector("#dialog-error").textContent = "";
     const pokemon = visiblePokemon.find((entry) => entry.id === id);
-    const description = await pokemonDescription(pokemon);
-    if (navigating && !pokemonDialog.open) return;
-    showPokemonDialog(pokemon, description);
+    showPokemonDialog(pokemon);
   }, false);
 }
 
-function showPokemonDialog(pokemon, description) {
+function showPokemonDialog(pokemon) {
   currentPokemonId = pokemon.id;
-  document.querySelector("#dialog-content").innerHTML = detailsTemplate(
-    pokemon,
-    description,
-  );
+  document.querySelector("#dialog-content").innerHTML =
+    detailsTemplate(pokemon);
   pokemonDialog.style.setProperty("--type-color", typeColor(pokemon));
   pokemonDialog.setAttribute("aria-labelledby", "dialog-title");
   if (!pokemonDialog.open) pokemonDialog.showModal();
