@@ -1,4 +1,6 @@
-const apiBase = 'https://pokeapi.co/api/v2/';
+/** @format */
+
+const apiBase = "https://pokeapi.co/api/v2/";
 const batchSize = 24;
 const maxPokemon = 151;
 const responseCache = new Map();
@@ -24,38 +26,46 @@ async function fetchCached(path) {
 
 function setLoading(loading) {
   isLoading = loading;
-  document.querySelector('#loading-screen').hidden = !loading;
-  document.querySelector('.pokemon-list').setAttribute('aria-busy', String(loading));
-  document.querySelector('#load-more-button').disabled = loading;
-  document.querySelector('#reset-button').disabled = loading;
+  document.querySelector("#loading-screen").hidden =
+    !loading || pokemonDialog.open;
+  document
+    .querySelector(".pokemon-list")
+    .setAttribute("aria-busy", String(loading));
+  document.querySelector("#load-more-button").disabled = loading;
+  document.querySelector("#reset-button").disabled = loading;
   updateSearchButton();
   updateNavigation();
 }
 
 function renderPokemon(pokemon) {
   visiblePokemon = pokemon;
-  const list = document.querySelector('.pokemon-list__grid');
-  list.innerHTML = '';
+  const list = document.querySelector(".pokemon-list__grid");
+  list.innerHTML = "";
   pokemon.forEach((entry) => {
-    const item = document.createElement('li');
-    item.className = 'pokemon-list__item';
+    const item = document.createElement("li");
+    item.className = "pokemon-list__item";
     item.innerHTML = cardTemplate(entry);
     list.append(item);
   });
-  document.querySelector('#result-status').textContent = `${pokemon.length} Pokémon shown`;
-  document.querySelector('#message-wrapper').innerHTML = pokemon.length ? '' : notFoundTemplate();
+  document.querySelector("#result-status").textContent =
+    `${pokemon.length} Pokémon shown`;
+  document.querySelector("#message-wrapper").innerHTML = pokemon.length
+    ? ""
+    : notFoundTemplate();
 }
 
 async function withLoading(action) {
   if (isLoading) return;
   setLoading(true);
-  const errorBox = document.querySelector('#load-error');
-  errorBox.textContent = '';
+  const errorBox = document.querySelector("#load-error");
+  errorBox.textContent = "";
   try {
     await action();
   } catch {
-    const target = pokemonDialog.open ? document.querySelector('#dialog-error') : errorBox;
-    target.textContent = 'Pokémon could not be loaded. Please try again.';
+    const target = pokemonDialog.open
+      ? document.querySelector("#dialog-error")
+      : errorBox;
+    target.textContent = "Pokémon could not be loaded. Please try again.";
   } finally {
     setLoading(false);
   }
@@ -67,17 +77,27 @@ function loadMorePokemon() {
 
 async function loadBatch() {
   const count = Math.min(batchSize, maxPokemon - nextPokemonId + 1);
-  const ids = Array.from({ length: count }, (_, index) => nextPokemonId + index);
-  const batch = await Promise.all(ids.map((id) => fetchCached(`pokemon/${id}`)));
+  const ids = Array.from(
+    { length: count },
+    (_, index) => nextPokemonId + index,
+  );
+  const batch = await Promise.all(
+    ids.map((id) => fetchCached(`pokemon/${id}`)),
+  );
   loadedPokemon.push(...batch);
   nextPokemonId += count;
   renderPokemon(loadedPokemon);
-  document.querySelector('#load-more-button').hidden = nextPokemonId > maxPokemon;
+  document.querySelector("#load-more-button").hidden =
+    nextPokemonId > maxPokemon;
 }
 
-document.querySelector('#load-more-button').addEventListener('click', loadMorePokemon);
-document.querySelector('.pokemon-list__grid').addEventListener('click', (event) => {
-  const card = event.target.closest('[data-pokemon-id]');
-  if (card && !isLoading) openPokemon(Number(card.dataset.pokemonId));
-});
-document.addEventListener('DOMContentLoaded', loadMorePokemon);
+document
+  .querySelector("#load-more-button")
+  .addEventListener("click", loadMorePokemon);
+document
+  .querySelector(".pokemon-list__grid")
+  .addEventListener("click", (event) => {
+    const card = event.target.closest("[data-pokemon-id]");
+    if (card && !isLoading) openPokemon(Number(card.dataset.pokemonId));
+  });
+document.addEventListener("DOMContentLoaded", loadMorePokemon);
