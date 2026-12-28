@@ -43,3 +43,34 @@ function formatHeight(pokemon) {
 function typeColorByName(name) {
   return typeColors[name] || "#666";
 }
+
+function prepareTypeBadges(types) {
+  return types
+    .map(({ type }) =>
+      typeBadgeTemplate(escapeHtml(type.name), typeColorByName(type.name)),
+    )
+    .join("");
+}
+
+function prepareStats(stats) {
+  return stats
+    .map(({ stat, base_stat: value }) =>
+      statTemplate(
+        escapeHtml(formatStatName(stat.name)),
+        value,
+        `${escapeHtml(stat.name)}: ${value}`,
+      ),
+    )
+    .join("");
+}
+
+function prepareCardData(pokemon) {
+  return {
+    ...pokemon,
+    displayName: escapeHtml(pokemon.name),
+    displayId: formatPokemonId(pokemon.id),
+    imageUrl: pokemonImage(pokemon),
+    primaryTypeColor: typeColor(pokemon),
+    typeBadgesHtml: prepareTypeBadges(pokemon.types),
+  };
+}

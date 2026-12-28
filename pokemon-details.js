@@ -22,8 +22,19 @@ function openPokemon(id) {
 
 function showPokemonDialog(pokemon) {
   currentPokemonId = pokemon.id;
+  const preparedPokemon = {
+    ...prepareCardData(pokemon),
+    statsHtml: prepareStats(pokemon.stats),
+    displayWeight: formatWeight(pokemon),
+    displayHeight: formatHeight(pokemon),
+  };
+  const preparedDetails = {
+    ...preparedPokemon,
+    profileHtml: profileTemplate(preparedPokemon),
+    aboutHtml: aboutTemplate(preparedPokemon),
+  };
   document.querySelector("#dialog-content").innerHTML =
-    detailsTemplate(pokemon);
+    detailsTemplate(preparedDetails);
   pokemonDialog.style.setProperty("--type-color", typeColor(pokemon));
   pokemonDialog.setAttribute("aria-labelledby", "dialog-title");
   if (!pokemonDialog.open) pokemonDialog.showModal();

@@ -43,7 +43,8 @@ function renderPokemon(pokemon) {
   pokemon.forEach((entry) => {
     const item = document.createElement("li");
     item.className = "pokemon-list__item";
-    item.innerHTML = cardTemplate(entry);
+    const preparedEntry = prepareCardData(entry);
+    item.innerHTML = cardTemplate(preparedEntry);
     list.append(item);
   });
   document.querySelector("#result-status").textContent =
