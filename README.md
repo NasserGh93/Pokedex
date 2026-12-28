@@ -29,12 +29,13 @@ Try searching for `saur` to browse Bulbasaur, Ivysaur, and Venusaur in sequence.
 | --- | --- |
 | [index.html](index.html) | Search form, card grid, and detail dialog |
 | [style.css](style.css) | Layout, responsive styles, and loading indicator |
-| [data.js](data.js) | Type colors and Pokémon display data helpers |
-| [utils.js](utils.js) | HTML escaping helper |
-| [pokemon.js](pokemon.js) | API requests, caching, batch loading, and card rendering |
-| [search.js](search.js) | Name and number matching, search results, and reset |
-| [pokemon-details.js](pokemon-details.js) | Detail dialog and Pokémon navigation |
-| [templates.js](templates.js) | HTML templates for cards and details |
+| [script.js](script.js) | App initialization |
+| [data.js](js/data.js) | Type colors and Pokémon display data helpers |
+| [utils.js](js/utils.js) | HTML escaping helper |
+| [pokemon.js](js/pokemon.js) | API requests, caching, batch loading, and card rendering |
+| [search.js](js/search.js) | Name and number matching, search results, and reset |
+| [pokemon-details.js](js/pokemon-details.js) | Detail dialog and Pokémon navigation |
+| [templates.js](js/templates.js) | HTML templates for cards and details |
 
 ## Data and artwork
 

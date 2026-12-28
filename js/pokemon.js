@@ -40,18 +40,19 @@ function renderPokemon(pokemon) {
   visiblePokemon = pokemon;
   const list = document.querySelector(".pokemon-list__grid");
   list.innerHTML = "";
-  pokemon.forEach((entry) => {
-    const item = document.createElement("li");
-    item.className = "pokemon-list__item";
-    const preparedEntry = prepareCardData(entry);
-    item.innerHTML = cardTemplate(preparedEntry);
-    list.append(item);
-  });
+  pokemon.forEach((entry) => list.append(createPokemonItem(entry)));
   document.querySelector("#result-status").textContent =
     `${pokemon.length} Pokémon shown`;
   document.querySelector("#message-wrapper").innerHTML = pokemon.length
     ? ""
     : notFoundTemplate();
+}
+
+function createPokemonItem(entry) {
+  const item = document.createElement("li");
+  item.className = "pokemon-list__item";
+  item.innerHTML = cardTemplate(prepareCardData(entry));
+  return item;
 }
 
 async function withLoading(action, showScreen = true) {
@@ -62,13 +63,17 @@ async function withLoading(action, showScreen = true) {
   try {
     await action();
   } catch {
-    const target = pokemonDialog.open
-      ? document.querySelector("#dialog-error")
-      : errorBox;
-    target.textContent = "Pokémon could not be loaded. Please try again.";
+    showLoadingError(errorBox);
   } finally {
     setLoading(false);
   }
+}
+
+function showLoadingError(errorBox) {
+  const target = pokemonDialog.open
+    ? document.querySelector("#dialog-error")
+    : errorBox;
+  target.textContent = "Pokémon could not be loaded. Please try again.";
 }
 
 function loadMorePokemon() {
@@ -77,10 +82,7 @@ function loadMorePokemon() {
 
 async function loadBatch() {
   const count = Math.min(batchSize, maxPokemon - nextPokemonId + 1);
-  const ids = Array.from(
-    { length: count },
-    (_, index) => nextPokemonId + index,
-  );
+  const ids = pokemonBatchIds(count);
   const batch = await Promise.all(
     ids.map((id) => fetchCached(`pokemon/${id}`)),
   );
@@ -89,6 +91,10 @@ async function loadBatch() {
   renderPokemon(loadedPokemon);
   document.querySelector("#load-more-button").hidden =
     nextPokemonId > maxPokemon;
+}
+
+function pokemonBatchIds(count) {
+  return Array.from({ length: count }, (_, index) => nextPokemonId + index);
 }
 
 function handlePokemonClick(event) {
@@ -107,12 +113,3 @@ function initPokemonEvents() {
     .querySelector(".pokemon-list__grid")
     .addEventListener("click", handlePokemonClick);
 }
-
-function init() {
-  initPokemonEvents();
-  initSearchEvents();
-  initDialogEvents();
-  loadMorePokemon();
-}
-
-document.addEventListener("DOMContentLoaded", init);

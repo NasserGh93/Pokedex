@@ -22,23 +22,26 @@ function openPokemon(id) {
 
 function showPokemonDialog(pokemon) {
   currentPokemonId = pokemon.id;
+  document.querySelector("#dialog-content").innerHTML =
+    detailsTemplate(prepareDetailsData(pokemon));
+  pokemonDialog.style.setProperty("--type-color", typeColor(pokemon));
+  pokemonDialog.setAttribute("aria-labelledby", "dialog-title");
+  if (!pokemonDialog.open) pokemonDialog.showModal();
+  document.body.classList.add("page--dialog-open");
+}
+
+function prepareDetailsData(pokemon) {
   const preparedPokemon = {
     ...prepareCardData(pokemon),
     statsHtml: prepareStats(pokemon.stats),
     displayWeight: formatWeight(pokemon),
     displayHeight: formatHeight(pokemon),
   };
-  const preparedDetails = {
+  return {
     ...preparedPokemon,
     profileHtml: profileTemplate(preparedPokemon),
     aboutHtml: aboutTemplate(preparedPokemon),
   };
-  document.querySelector("#dialog-content").innerHTML =
-    detailsTemplate(preparedDetails);
-  pokemonDialog.style.setProperty("--type-color", typeColor(pokemon));
-  pokemonDialog.setAttribute("aria-labelledby", "dialog-title");
-  if (!pokemonDialog.open) pokemonDialog.showModal();
-  document.body.classList.add("page--dialog-open");
 }
 
 function navigatePokemon(direction) {
